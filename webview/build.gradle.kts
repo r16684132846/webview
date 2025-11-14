@@ -36,19 +36,18 @@ kotlin {
 
     // 添加OHOS支持
     ohosArm64(){
-        /*compilations.getByName("main") {
+        compilations.getByName("main") {
             cinterops {
                 create("webview") {
-                    defFile = File("src/nativeInterop/cInterop/webview.def")
-                    packageName = "platform.ohos.webview"
-                    compilerOpts("-I${System.getenv("OHOS_SDK_HOME")}/native/sysroot/usr/include")
+                    definitionFile.set(file("src/nativeInterop/cinterop/webview.def"))
+                    includeDirs("$projectDir/src/nativeInterop/cinterop/cpp")
                 }
             }
-        }*/
+        }
         binaries{
             all {
                 linkerOpts("-lhilog_ndk.z",
-                    "${System.getenv("OHOS_SDK_HOME")}/native/llvm/lib/aarch64-linux-ohos/libunwind.a",
+                    "${System.getenv("OHOS_SDK_HOME") ?: ""}/native/llvm/lib/aarch64-linux-ohos/libunwind.a",
                     "-lwebview")
             }
         }
@@ -104,8 +103,9 @@ kotlin {
     }
 }
 
+// 添加Android平台的发布配置
 android {
-    namespace = "com.kevinnzou.sample"
+    namespace = "com.multiplatform.webview"
     compileSdk = 34
 
     sourceSets["main"].manifest.srcFile("src/androidMain/AndroidManifest.xml")
@@ -163,7 +163,6 @@ publishing {
                 }
             }
         }
-
     }
 
     repositories {
